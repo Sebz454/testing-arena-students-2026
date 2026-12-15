@@ -32,6 +32,8 @@ def test_parse_time_regular_time():
 def test_parse_measurement_regular_line():
     assert parse_measurement("Köln;14:21;21.7") == ("Köln", 861, 21.7)
     assert parse_measurement("    Köln; 14:21    ;21.7   ")
+    assert parse_measurement("Wurst;00:00;-1") == ("Wurst", 0, -1.0)
+    assert parse_measurement("Banane;23:59;0") == ("Banane", 1439, 0.0)
     with pytest.raises(ValueError):
         parse_measurement("123;Köln;123:321")
     with pytest.raises(ValueError):
@@ -54,6 +56,10 @@ def test_parse_measurement_regular_line():
         parse_measurement("Gurke;Gurken;")
     with pytest.raises(ValueError):
         parse_measurement("")
+    with pytest.raises(ValueError):
+        parse_measurement("Köln;23:23;21.7;Blabla")
+    with pytest.raises(ValueError):
+        parse_measurement(None)
         
 
 def test_filter_by_temperature_regular_values():
