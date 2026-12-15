@@ -21,13 +21,13 @@ def test_parse_time_regular_time():
     with pytest.raises(ValueError):
         parse_time("123:456")
     with pytest.raises(ValueError):
-        parse_time("22;22")
+        parse_time("12;22")
     with pytest.raises(ValueError):
         parse_time("24:59")
     with pytest.raises(ValueError):
-        parse_time("23:61")
+        parse_time("23:60")
     with pytest.raises(ValueError):
-        parse_time("gurke:banane")
+        parse_time("gur:ban")
 
 def test_parse_measurement_regular_line():
     assert parse_measurement("Köln;14:21;21.7") == ("Köln", 861, 21.7)
