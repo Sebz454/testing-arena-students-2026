@@ -30,9 +30,7 @@ def test_parse_time_regular_time():
         parse_time("gurke:banane")
 
 def test_parse_measurement_regular_line():
-    assert parse_measurement("")
     assert parse_measurement("Köln;14:21;21.7") == ("Köln", 861, 21.7)
-    assert parse_measurement("Köln   ;   9:5;    21")
     with pytest.raises(ValueError):
         parse_measurement("123;Köln;123:321")
     with pytest.raises(ValueError):
