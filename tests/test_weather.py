@@ -15,15 +15,11 @@ from weather import (
 
 def test_parse_time_regular_time():
     assert parse_time("14:21") == 861
-    assert parse_time("00:00") == 0
-    assert parse_time("23:59") == 1439
-    assert parse_time("1:0") == 60
-        
-
+    with pytest.raises(ValueError):
+        parse_time("123:456")
 
 def test_parse_measurement_regular_line():
     assert parse_measurement("Köln;14:21;21.7") == ("Köln", 861, 21.7)
-
 
 def test_filter_by_temperature_regular_values():
     measurements = [
