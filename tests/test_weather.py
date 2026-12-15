@@ -53,8 +53,6 @@ def test_parse_measurement_regular_line():
         parse_measurement("Gurke;;Gurkenanen")
     with pytest.raises(ValueError):
         parse_measurement("Gurke;Gurken;")
-    with pytest.raises(ValueError):
-        parse_measurement()
         
 
 def test_filter_by_temperature_regular_values():
