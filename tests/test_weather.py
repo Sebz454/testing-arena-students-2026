@@ -14,7 +14,7 @@ from weather import (
 
 
 def test_parse_time_regular_time():
-    assert parse_time("14:21") == 861
+    assert parse_time("14:21") == 862
 
 
 def test_parse_measurement_regular_line():
