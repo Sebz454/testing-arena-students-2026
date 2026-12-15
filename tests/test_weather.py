@@ -16,7 +16,7 @@ from weather import (
 def test_parse_time_regular_time():
     assert parse_time("14:21") == 861
     assert parse_time("9:5") == 545
-    assert parse_time("09:5") == 545
+    assert parse_time("09:05") == 545
     assert parse_time("9:05") == 545
     with pytest.raises(ValueError):
         parse_time("123:456")
